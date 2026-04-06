@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* AstroSpiritual Design Tokens (OKLCH) */
+    /* Deep aubergine purple: #2A0D3A -> oklch(0.18 0.09 310) */
+    /* Gold accent: #D7B56D -> oklch(0.76 0.12 78) */
+    /* Off-white: #F2EEF6 -> oklch(0.96 0.01 310) */
+    /* Light lavender: #F7F3FA -> oklch(0.97 0.01 310) */
+
+    --background: 0.97 0.01 310;
+    --foreground: 0.18 0.09 310;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.09 310;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.09 310;
+    --primary: 0.18 0.09 310;
+    --primary-foreground: 0.97 0.01 310;
+    --secondary: 0.94 0.02 310;
+    --secondary-foreground: 0.18 0.09 310;
+    --muted: 0.94 0.02 310;
+    --muted-foreground: 0.45 0.05 310;
+    --accent: 0.76 0.12 78;
+    --accent-foreground: 0.18 0.09 310;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.03 310;
+    --input: 0.88 0.03 310;
+    --ring: 0.76 0.12 78;
+    --chart-1: 0.76 0.12 78;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 310;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.18 0.09 310;
+    --sidebar-foreground: 0.97 0.01 310;
+    --sidebar-primary: 0.76 0.12 78;
+    --sidebar-primary-foreground: 0.18 0.09 310;
+    --sidebar-accent: 0.25 0.1 310;
+    --sidebar-accent-foreground: 0.97 0.01 310;
+    --sidebar-border: 0.3 0.08 310;
+    --sidebar-ring: 0.76 0.12 78;
+
+    /* Custom astro tokens */
+    --astro-deep: 0.18 0.09 310;
+    --astro-purple: 0.25 0.1 310;
+    --astro-gold: 0.76 0.12 78;
+    --astro-gold-light: 0.85 0.1 78;
+    --astro-off-white: 0.96 0.01 310;
+    --astro-text-secondary: 0.85 0.03 310;
+  }
+
+  .dark {
+    --background: 0.18 0.09 310;
+    --foreground: 0.96 0.01 310;
+    --card: 0.25 0.1 310;
+    --card-foreground: 0.96 0.01 310;
+    --popover: 0.25 0.1 310;
+    --popover-foreground: 0.96 0.01 310;
+    --primary: 0.76 0.12 78;
+    --primary-foreground: 0.18 0.09 310;
+    --secondary: 0.3 0.08 310;
+    --secondary-foreground: 0.96 0.01 310;
+    --muted: 0.3 0.08 310;
+    --muted-foreground: 0.7 0.04 310;
+    --accent: 0.76 0.12 78;
+    --accent-foreground: 0.18 0.09 310;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.76 0.12 78;
+    --sidebar: 0.18 0.09 310;
+    --sidebar-foreground: 0.96 0.01 310;
+    --sidebar-primary: 0.76 0.12 78;
+    --sidebar-primary-foreground: 0.18 0.09 310;
+    --sidebar-accent: 0.25 0.1 310;
+    --sidebar-accent-foreground: 0.96 0.01 310;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.76 0.12 78;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+@layer utilities {
+  .astro-deep {
+    background-color: oklch(var(--astro-deep));
+  }
+  .astro-gold-text {
+    color: oklch(var(--astro-gold));
+  }
+  .astro-off-white-text {
+    color: oklch(var(--astro-off-white));
+  }
+
+  /* Star particle animation */
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .star-twinkle {
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  .float-anim {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  /* Hero gradient */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.12 0.1 310) 0%,
+      oklch(0.18 0.12 305) 40%,
+      oklch(0.22 0.1 295) 70%,
+      oklch(0.28 0.09 285) 100%
+    );
+  }
+
+  /* Gold gradient text */
+  .gold-text {
+    background: linear-gradient(135deg, #d7b56d 0%, #f5d887 50%, #c9a24a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card hover effect */
+  .service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(42, 13, 58, 0.15);
+  }
+}
